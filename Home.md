@@ -14,18 +14,40 @@ Here we give an example in which we convert a thermochemical model of Brandenbur
 
 x (km), y(km), theta (deg), depth (km), T (C), f (basalt fraction)
 
-The Brandenburg and van Keken (2007) models are incompressible, and do not account for the increase in temperature with depth due to adiabatic compression.  The conversion from the potential temperatures of the Boussinesq models to absolute temperature depends on an adiabat, which we add to temperature field.  The adiabat we add is calculated for EA pyrolite, which a potential temperature of 1300 C.  The resultant T field must then be scaled to fit the conditions at the surface and core.
+The Brandenburg and van Keken (2007) models are incompressible, and do not account for the increase in temperature with depth due to adiabatic compression.  The conversion from the potential temperatures of the Boussinesq models to absolute temperature depends on an adiabat, which we add to temperature field.  The adiabat we add is calculated for EA pyrolite, which a potential temperature of 1300 C.  The resultant T field must then be scaled to fit the conditions at the surface and core.  The following code illustrates how to read and plot an input model.
 
     from dyn_to_seis import dyn_to_seis
     m = dyn_to_seis.model_2d()
     m.read_2d(path_to_file='TandC_half.dat',fmt='pvk')
-    m.add_adiabat('./adiabat_1573K.out',cmb_temp=3500')
+    m.add_adiabat('./adiabat_1573K.out',surface_temp=273,cmb_temp=3500')
     m.plot_TandC(type='scatter')
 
 ![](http://i.imgur.com/QT71PMF.png)
 
 The velocity conversion can either be done assuming an equilibrium assemblage of pyrolite, or a mechanical mixture of basalt and harzburgite.  In the latter case, the velocity of the mixture is defined as V_mix = f*V_morb + (1-f)*V_harz, where f is the basalt fraction, V_morb is the velocity of basaltic component, and V_harz is the velocity of the harzburgite component.  Note, the basalt fraction given in the input file will be normalized such that 1.0 corresponds to pure basalt.  The velocity conversion is based on lookup tables defined in terms of P and T.  The P at each point in the model is determined from PREM.  An alternative approach to determining P is integrate the density model one layer at a time, although this seems to make little difference. 
+
+
+It is not straightforward to define the reference seismic profile of dynamic model.  A suitable reference might be the average velocity at each depth in the model, however in the half cylinder case this is biased by the choice of the particular section of the model.  In this example, the presence of the large slab sitting near the core mantle boundary biases the average velocities in the lower mantle to faster values.  There are two possible solutions.  One is simply to consider the the reference profile to be the average profile over the entire cylinder.  The second option is to average the values in a section of the model that doesn't contain any slabs or plumes.  The latter is the approach we take in this example.  To perform the velocity conversion (and plot the output), we can do
  
      m.velocity_conversion(composition='mixture')
+     m.plot_field('dvp')
+![](http://i.imgur.com/RDNKMTS.png)
 
-It is not straightforward to define the reference seismic profile of dynamic model.  A suitable reference might be the average velocity at each depth in the model, however in the half cylinder case this is biased by the choice of the particular section of the model.  In this example, the presence of the large slab sitting near the core mantle boundary biases the average velocities in the lower mantle to faster values.  There are two possible solutions.  One is simply to consider the the reference profile to be the average profile over the entire cylinder.  The second option is to average the values in a section of the model that doesn't contain any slabs or plumes.  The latter is the approach we take in this example. 
+To write the output of the velocity conversion to a file
+
+    m.write_2d_output(filename='TandC_half_converted.dat')
+
+The columns in the output file correspond to 
+
+ x (km), y(km), theta (deg), depth (km), T (C), f (basalt fraction), dvp (%), dvs (%), drho (%)
+
+Note, the T field in the output is absolute T, and not potential T.
+
+### S40RTS filter example
+To determine how a geodynamic model might be imaged seismically, we can convolve the hypothetical seismic velocity field with a tomographic resolution operator. The following example shows how we can write input files which can be convolved with the S40RTS (Ritsema et al. 2011).  As in the previous example, we will start by first reading in a half cylinder model from Brandenburg and van Keken (2007).
+
+    from dyn_to_seis import dyn_to_seis
+    m = dyn_to_seis.model_2d()
+    m.read_2d(path_to_file='TandC_half.dat',fmt='pvk')
+    m.add_adiabat('./adiabat_1573K.out',cmb_temp=3500')
+    m.velocity_conversion(composition='mixture')
