@@ -6,8 +6,10 @@ own PerPlex data).  Conversion tables are available for EA Pyrolite, MORB, and h
 ###Installation
 to clone the git repository: git clone https://github.com/romaguir/dyn_to_seis
 
+If the cloned repository is in your $PYTHONPATH, the no further steps ought to be necessary, besides installing the dependencies listed below (if you don't already have them).
+
 ###Dependencies
-This code is written in python2.7, and requires the following additional packages-  h5py, mayavi
+This code is written in python2.7. If you are using the anaconda installation, the only additional packages required are h5py and mayavi. Both can be installed via 'conda install'.
 
 ###Example of velocity conversion of cylindrical Boussinesq models
 Here we give an example in which we convert a thermochemical model of Brandenburg and van Keken (2007).  The temperature and composition fields are described in an input file named "TandC_half.dat", in which columns correspond to
@@ -51,3 +53,5 @@ To determine how a geodynamic model might be imaged seismically, we can convolve
     m.read_2d(path_to_file='TandC_half.dat',fmt='pvk')
     m.add_adiabat('./adiabat_1573K.out',cmb_temp=3500')
     m.velocity_conversion(composition='mixture')
+
+Next we need to project the velocity perturbations of the half cylinder model into 3D, by rotating about the symmetry axis.  We will do this by 
