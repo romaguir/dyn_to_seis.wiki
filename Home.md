@@ -65,4 +65,9 @@ We can also plot the 3D model.  If the step size used in the 3D model is very sm
 ![](http://i.imgur.com/G9oIgpR.png)
 
 Since we are rotating a half cylinder model about an axis, structures located away from the axis will be mapped into rings.  Only structures near the poles will be projected into 3D in a meaningful way.
-Therefore, we should pic 'target' structures to image, and rotate them to one of the poles in the half cylinder model before the projection to 3D.  In this case, the plume pile at theta=0 in the half cylinder is the structure we wish to image.  Be default theta=0 in the half cylinder is mapped to the south pole in the 3D model.  If we wish to test how a structure would be imaged somewhere else, we need to perform a solid body rotation of the mantle, with respect to the surface.
+Therefore, we should pic 'target' structures to image, and rotate them to one of the poles in the half cylinder model before the projection to 3D.  In this case, the plume pile at theta=0 in the half cylinder is the structure we wish to image.  Be default theta=0 in the half cylinder is mapped to the south pole in the 3D model.  If we wish to test how a structure would be imaged somewhere else, we need to perform a solid body rotation of the mantle, with respect to the surface (details on this to come)
+
+To write input files for the S40RTS filter
+
+     from seis_tools.models.models_3d import write_s40_filter_inputs
+     write_s40_filter_inputs(mod3d,model_name='TandC_half')
