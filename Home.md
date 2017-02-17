@@ -62,4 +62,4 @@ We can also plot the 3D model.  If the step size used in the 3D model is very sm
 
     mod3d.plot_3d()
 
-![](http://imgur.com/G9oIgpR)
+![](http://i.imgur.com/G9oIgpR.png)
