@@ -1,9 +1,9 @@
-# Welcome to the dyn_to_seis wiki
+### Welcome to the dyn_to_seis wiki
 This module is for converting thermochemical mantle convection models to density and seismic velocity structure.  The conversion is based on thermodynamic calculations from PerPlex.  The PerPlex data is not part of the package.
 To acquire the data necessary for the conversions, please email the author at romaguir@umich.edu (or use your 
 own PerPlex data).  Conversion tables are available for EA Pyrolite, MORB, and harzburgite compositions, calculated using the elastic parameter database of Stixrude et. al. 2011, and using the attenuation model described in Maguire et al. 2016.
 
-###Installation
+### Installation
 to clone the git repository: git clone https://github.com/romaguir/dyn_to_seis
 
 If the cloned repository is in your $PYTHONPATH, the no further steps ought to be necessary, besides installing the dependencies listed below (if you don't already have them).
