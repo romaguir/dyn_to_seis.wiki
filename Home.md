@@ -46,7 +46,7 @@ The columns in the output file correspond to
 Note, the T field in the output is absolute T, and not potential T.
 
 ### S40RTS filter example
-To determine how a geodynamic model might be imaged seismically, we can convolve the hypothetical seismic velocity field with a tomographic resolution operator. The following example shows how we can write input files which can be convolved with the S40RTS (Ritsema et al. 2011).  As in the previous example, we will start by first reading in a half cylinder model from Brandenburg and van Keken (2007).
+To determine how a geodynamic model might be imaged seismically, we can convolve the hypothetical seismic velocity structure with a tomographic resolution operator. The following example shows how we can write input files which can be convolved with the S40RTS (Ritsema et al. 2011) resolution operator.  As in the previous example, we will start by first reading in a half cylinder model from Brandenburg and van Keken (2007).
 
     from dyn_to_seis import dyn_to_seis
     m = dyn_to_seis.model_2d()
