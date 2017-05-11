@@ -24,7 +24,7 @@ The Brandenburg and van Keken (2007) models are incompressible, and do not accou
     m.add_adiabat('./adiabat_1573K.out',surface_temp=273,cmb_temp=3500')
     m.plot_TandC(type='scatter')
 
-![](http://imgur.com/a/KphIE)
+![](http://i.imgur.com/QT71PMF.png)
 
 The velocity conversion can either be done assuming an equilibrium assemblage of pyrolite, or a mechanical mixture of basalt and harzburgite.  In the latter case, the velocity of the mixture is defined as V_mix = f*V_morb + (1-f)*V_harz, where f is the basalt fraction, V_morb is the velocity of basaltic component, and V_harz is the velocity of the harzburgite component.  Note, the basalt fraction given in the input file will be normalized such that 1.0 corresponds to pure basalt.  The velocity conversion is based on lookup tables defined in terms of P and T.  The P at each point in the model is determined from PREM.  An alternative approach to determining P is integrate the density model one layer at a time, although this seems to make little difference. 
 
@@ -62,7 +62,7 @@ We can also plot the 3D model.  If the step size used in the 3D model is very sm
 
     mod3d.plot_3d()
 
-![](http://i.imgur.com/G9oIgpR.png)
+![](http://i.imgur.com/5Q8laRz.png)
 
 Since we are rotating a half cylinder model about an axis, structures located away from the axis will be mapped into rings.  Only structures near the poles will be projected into 3D in a meaningful way.
 Therefore, we should pic 'target' structures to image, and rotate them to one of the poles in the half cylinder model before the projection to 3D.  In this case, the plume pile at theta=0 in the half cylinder is the structure we wish to image.  Be default theta=0 in the half cylinder is mapped to the south pole in the 3D model.  If we wish to test how a structure would be imaged somewhere else, we need to perform a solid body rotation of the mantle, with respect to the surface (details on this to come)
