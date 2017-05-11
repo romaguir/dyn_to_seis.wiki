@@ -78,3 +78,5 @@ To write input files for the S40RTS filter
 
      from seis_tools.models.models_3d import write_s40_filter_inputs
      write_s40_filter_inputs(mod3d,save_dir='geodynamic_filtering',model_name='brandenburg08')
+
+The tomographic filtering software is not available as part of this package.
