@@ -72,6 +72,8 @@ to rotate the plume pile to Michigan, we can do:
     mod3d.rotate_3d(destination=(45,-84))
     mod3d.plot_3d()
 
+![](http://i.imgur.com/QoGUe44.png)
+
 To write input files for the S40RTS filter
 
      from seis_tools.models.models_3d import write_s40_filter_inputs
