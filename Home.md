@@ -65,7 +65,11 @@ We can also plot the 3D model.  If the step size used in the 3D model is very sm
 ![](http://i.imgur.com/5Q8laRz.png)
 
 Since we are rotating a half cylinder model about an axis, structures located away from the axis will be mapped into rings.  Only structures near the poles will be projected into 3D in a meaningful way.
-Therefore, we should pic 'target' structures to image, and rotate them to one of the poles in the half cylinder model before the projection to 3D.  In this case, the plume pile at theta=0 in the half cylinder is the structure we wish to image.  Be default theta=0 in the half cylinder is mapped to the south pole in the 3D model.  If we wish to test how a structure would be imaged somewhere else, we need to perform a solid body rotation of the mantle, with respect to the surface (details on this to come)
+Therefore, we should pic 'target' structures to image, and rotate them to one of the poles in the half cylinder model before the projection to 3D.  In this case, the plume pile at theta=0 in the half cylinder is the structure we wish to image.  Be default theta=0 in the half cylinder is mapped to the north pole in the 3D model.  If we wish to test how a structure would be imaged somewhere else, we need to perform a solid body rotation of the mantle, with respect to the surface.  This can be done simply with the 'rotate_3d' method of the model3d class.
+The rotate_3d method rotates the north pole of the model to a desired latitude and longitude.  For example,
+to rotate the plume pile to Michigan, we can do:
+
+mod3d.rotate_3d(destination=(45,-84))
 
 To write input files for the S40RTS filter
 
