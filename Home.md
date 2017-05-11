@@ -69,7 +69,8 @@ Therefore, we should pic 'target' structures to image, and rotate them to one of
 The rotate_3d method rotates the north pole of the model to a desired latitude and longitude.  For example,
 to rotate the plume pile to Michigan, we can do:
 
-mod3d.rotate_3d(destination=(45,-84))
+    mod3d.rotate_3d(destination=(45,-84))
+    mod3d.plot_3d()
 
 To write input files for the S40RTS filter
 
