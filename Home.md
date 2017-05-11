@@ -24,7 +24,7 @@ The Brandenburg and van Keken (2007) models are incompressible, and do not accou
     m.add_adiabat('./adiabat_1573K.out',surface_temp=273,cmb_temp=3500')
     m.plot_TandC(type='scatter')
 
-![](http://i.imgur.com/QT71PMF.png)
+![](http://imgur.com/a/KphIE)
 
 The velocity conversion can either be done assuming an equilibrium assemblage of pyrolite, or a mechanical mixture of basalt and harzburgite.  In the latter case, the velocity of the mixture is defined as V_mix = f*V_morb + (1-f)*V_harz, where f is the basalt fraction, V_morb is the velocity of basaltic component, and V_harz is the velocity of the harzburgite component.  Note, the basalt fraction given in the input file will be normalized such that 1.0 corresponds to pure basalt.  The velocity conversion is based on lookup tables defined in terms of P and T.  The P at each point in the model is determined from PREM.  An alternative approach to determining P is integrate the density model one layer at a time, although this seems to make little difference. 
 
