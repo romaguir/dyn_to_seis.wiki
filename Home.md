@@ -54,9 +54,9 @@ To determine how a geodynamic model might be imaged seismically, we can convolve
     m.add_adiabat('./adiabat_1573K.out',cmb_temp=3500')
     m.velocity_conversion(composition='mixture')
 
-Next we need to project the velocity perturbations of the half cylinder model into 3D, by rotating about the symmetry axis.  We will do this with
+Next we need to project the velocity perturbations of the half cylinder model into 3D, by rotating about the symmetry axis.  We will do this with the model_2D method 'twoD_to_threeD', which returns a 3D model (i.e., an instance of the model_3d class).  We must specify the number of points in radius, longitude, and latitude of the 3D model.
 
-    mod3d = m.twoD_to_threeD(dz=100,dlat=2,dlon=2,var='dvs')
+    mod3d = m.twoD_to_threeD(npts_z=51,npts_lat=181,npts_lon=361,var='dvs')
 
 We can also plot the 3D model.  If the step size used in the 3D model is very small, the plotting will take a long time.  It's best to only use the 3D plotting with large step sizes, as a test that the model is correctly being mapped to 3D.
 
