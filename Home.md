@@ -9,7 +9,7 @@ to clone the git repository: git clone https://github.com/romaguir/dyn_to_seis
 If the cloned repository is in your $PYTHONPATH, the no further steps ought to be necessary, besides installing the dependencies listed below (if you don't already have them).
 
 ### Dependencies
-This code is written in python2.7. If you are using the anaconda installation, the only additional packages required are seis_tools, h5py and mayavi. The latter two can be installed via 'conda install', and seis_tools can be downloaded with git clone https://github.com/romaguir/seis_tools.
+This code is written in python2.7. If you are using the anaconda installation, the only additional packages required are h5py and mayavi. These can be installed via 'conda install'.
 
 ### Example of velocity conversion of cylindrical Boussinesq models
 Here we give an example in which we convert a thermochemical model of Brandenburg and van Keken (2007).  The temperature and composition fields are described in an input file named "TandC_half.dat", in which columns correspond to
